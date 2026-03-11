@@ -1,0 +1,9 @@
+<library path="hubi_robot_hardware">
+  <class name="hubi_robot_hardware/HubiHardwareInterface"
+         type="hubi_robot_hardware::HubiHardwareInterface"
+         base_class_type="hardware_interface::SystemInterface">
+    <description>
+      Hardware Interface für Hubi Robot via Arduino Serial
+    </description>
+  </class>
+</library>

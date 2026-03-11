@@ -1,0 +1,7 @@
+<?xml version="1.0"?>
+<robot name="hubi_robot" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- Include core robot -->
+  <xacro:include filename="$(find hubi_robot_description)/urdf/hubi_robot_core.xacro"/>
+
+</robot>

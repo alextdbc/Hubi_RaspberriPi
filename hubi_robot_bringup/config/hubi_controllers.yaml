@@ -1,0 +1,48 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 100
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    diff_drive_controller:
+      type: diff_drive_controller/DiffDriveController
+
+diff_drive_controller:
+  ros__parameters:
+    left_wheel_names: ["left_wheel_joint"]
+    right_wheel_names: ["right_wheel_joint"]
+    
+    # Maße deines Roboters (Nur noch einmal definiert!)
+    wheel_separation: 0.173
+    wheel_radius: 0.035
+
+    # Frames und Raten
+    publish_rate: 50.0
+    odom_frame_id: odom
+    base_frame_id: base_footprint
+    
+    # Einstellungen
+    use_stamped_vel: false
+    open_loop: false
+    
+    # === GESCHWINDIGKEITS- & BESCHLEUNIGUNGSLIMITS ===
+    linear:
+      x:
+        has_velocity_limits: true
+        max_velocity: 0.6        # m/s
+        min_velocity: -0.6       # m/s
+        
+        has_acceleration_limits: true
+        max_acceleration: 0.8    # m/s²
+        min_acceleration: -0.8   # m/s²
+        
+    angular:
+      z:
+        has_velocity_limits: true
+        max_velocity: 6.28      # rad/s (Jetzt hat das hier wirklich das letzte Wort!)
+        min_velocity: -6.28     # rad/s
+        
+        has_acceleration_limits: true
+        max_acceleration: 6.28  # rad/s²
+        min_acceleration: -6.28 # rad/s²
